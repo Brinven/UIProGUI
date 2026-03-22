@@ -1,0 +1,12 @@
+{
+  "name": "uipro-gui",
+  "version": "1.0.0",
+  "description": "Local GUI for the UI UX Pro Max design system generator",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

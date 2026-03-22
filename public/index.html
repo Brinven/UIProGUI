@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI UX Pro Max</title>
+  <style>
+    /* ---- Theme Variables ---- */
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --surface-hover: #f0f0f2;
+      --border: #d1d1d6;
+      --text: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --accent: #0071e3;
+      --accent-hover: #0077ed;
+      --accent-text: #ffffff;
+      --error: #ff3b30;
+      --success: #34c759;
+      --output-bg: #1d1d1f;
+      --output-text: #e5e5e7;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.08);
+      --overlay: rgba(0,0,0,0.4);
+    }
+
+    body.dark {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-hover: #2c2c2e;
+      --border: #38383a;
+      --text: #f5f5f7;
+      --text-secondary: #98989d;
+      --accent: #0a84ff;
+      --accent-hover: #409cff;
+      --accent-text: #ffffff;
+      --output-bg: #0a0a0a;
+      --output-text: #e5e5e7;
+      --shadow: 0 1px 3px rgba(0,0,0,0.3);
+      --overlay: rgba(0,0,0,0.6);
+    }
+
+    /* ---- Reset & Base ---- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* ---- Layout ---- */
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+
+    .gear-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 22px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+    .gear-btn:hover { background: var(--surface-hover); }
+
+    /* ---- Form ---- */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .form-group input[type="text"] {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .form-group input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Datalist styling helper */
+    .input-wrap {
+      position: relative;
+    }
+
+    /* ---- Toggle Row ---- */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .toggle-row label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Segmented control */
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .segmented button {
+      padding: 7px 18px;
+      font-size: 14px;
+      border: none;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .segmented button.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+    .segmented button:not(:last-child) {
+      border-right: 1px solid var(--border);
+    }
+
+    /* Toggle switch */
+    .switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .switch .slider::before {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 2px;
+      top: 2px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s;
+    }
+    .switch input:checked + .slider {
+      background: var(--accent);
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    /* Persist path row */
+    .persist-path {
+      display: none;
+      margin-bottom: 20px;
+    }
+    .persist-path.visible { display: block; }
+
+    /* ---- Generate Button ---- */
+    .generate-btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      border: none;
+      border-radius: var(--radius);
+      background: var(--accent);
+      color: var(--accent-text);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .generate-btn:hover { background: var(--accent-hover); }
+    .generate-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ---- Output Panel ---- */
+    .output-panel {
+      display: none;
+      margin-top: 28px;
+    }
+    .output-panel.visible { display: block; }
+
+    .output-panel h2 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .output-box {
+      background: var(--output-bg);
+      color: var(--output-text);
+      border-radius: var(--radius);
+      padding: 16px;
+      font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 500px;
+      overflow-y: auto;
+      min-height: 80px;
+    }
+
+    .output-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .output-actions button {
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .output-actions button:hover { background: var(--surface-hover); }
+
+    .persist-status {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .persist-status.ok { color: var(--success); }
+    .persist-status.fail { color: var(--error); }
+
+    /* ---- Settings Modal ---- */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--overlay);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-overlay.visible {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 28px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+
+    .modal h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .modal .form-group { margin-bottom: 16px; }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .modal-actions button {
+      padding: 8px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-secondary {
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: var(--border); }
+
+    .btn-primary {
+      background: var(--accent);
+      border: none;
+      color: var(--accent-text);
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    /* ---- Setup Screen ---- */
+    .setup-screen {
+      display: none;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .setup-screen.visible { display: block; }
+    .setup-screen h2 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .setup-screen p {
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+    .setup-screen .form-group {
+      max-width: 400px;
+      margin: 0 auto 20px;
+      text-align: left;
+    }
+    .setup-screen .btn-primary {
+      padding: 12px 32px;
+      font-size: 15px;
+    }
+
+    .main-content { display: block; }
+    .main-content.hidden { display: none; }
+
+    /* ---- Spinner ---- */
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--accent-text);
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>UI UX Pro Max</h1>
+      <button class="gear-btn" onclick="openSettings()" title="Settings">&#9881;</button>
+    </header>
+
+    <!-- Setup Screen (first launch) -->
+    <div id="setupScreen" class="setup-screen">
+      <h2>Welcome to UIPro GUI</h2>
+      <p>To get started, enter the path to your installed UI UX Pro Max skill folder.</p>
+      <div class="form-group">
+        <label>Skill Path</label>
+        <input type="text" id="setupSkillPath" placeholder="C:\Projects\client1\.claude\skills\ui-ux-pro-max">
+      </div>
+      <button class="btn-primary" onclick="saveSetup()">Get Started</button>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="main-content hidden">
+
+      <!-- Generator Form -->
+      <div class="form-group">
+        <label>Business Name</label>
+        <input type="text" id="businessName" placeholder="Acme Corp">
+      </div>
+
+      <div class="form-group">
+        <label>Business Type</label>
+        <div class="input-wrap">
+          <input type="text" id="businessType" list="businessTypes" placeholder="Restaurant, SaaS, Dental...">
+          <datalist id="businessTypes">
+            <optgroup label="Services">
+              <option value="Beauty/Spa">
+              <option value="Restaurant">
+              <option value="Hotel">
+              <option value="Legal">
+              <option value="Home Services">
+              <option value="Plumbing">
+              <option value="HVAC">
+              <option value="Dental">
+              <option value="Medical Clinic">
+              <option value="Veterinary">
+              <option value="Auto Repair">
+              <option value="Cleaning Service">
+              <option value="Landscaping">
+              <option value="Photography">
+              <option value="Real Estate">
+            </optgroup>
+            <optgroup label="Tech/SaaS">
+              <option value="SaaS">
+              <option value="B2B Service">
+              <option value="Developer Tool">
+              <option value="AI Platform">
+              <option value="Cybersecurity">
+            </optgroup>
+            <optgroup label="E-commerce">
+              <option value="General E-commerce">
+              <option value="Specialty Retail">
+              <option value="Food Delivery">
+            </optgroup>
+            <optgroup label="Other">
+              <option value="Portfolio">
+              <option value="Agency">
+              <option value="Nonprofit">
+              <option value="Church/Religious">
+              <option value="Fitness/Gym">
+              <option value="Education">
+            </optgroup>
+          </datalist>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Style Keywords</label>
+        <input type="text" id="styleKeywords" placeholder="luxury, minimal, dark">
+        <div class="form-hint">Optional: extra context for the design system</div>
+      </div>
+
+      <div class="toggle-row">
+        <label>Output Format</label>
+        <div class="segmented">
+          <button class="active" data-format="ascii" onclick="setFormat(this)">ASCII</button>
+          <button data-format="markdown" onclick="setFormat(this)">Markdown</button>
+        </div>
+      </div>
+
+      <div class="toggle-row">
+        <label>Persist to Project</label>
+        <label class="switch">
+          <input type="checkbox" id="persistToggle" onchange="togglePersist()">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div id="persistPath" class="persist-path">
+        <div class="form-group">
+          <label>Project Path</label>
+          <input type="text" id="projectPath" placeholder="C:\Projects\client1">
+        </div>
+      </div>
+
+      <button class="generate-btn" id="generateBtn" onclick="generate()">
+        Generate Design System
+      </button>
+
+      <!-- Output Panel -->
+      <div id="outputPanel" class="output-panel">
+        <h2>Output</h2>
+        <div id="outputBox" class="output-box"></div>
+        <div id="persistStatus" class="persist-status"></div>
+        <div class="output-actions">
+          <button onclick="copyForClaude()">Copy for Claude Code</button>
+          <button onclick="copyRaw()">Copy Raw</button>
+          <button onclick="saveAsMd()">Save as .md</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-overlay" onclick="closeSettingsOutside(event)">
+    <div class="modal">
+      <h2>Settings</h2>
+      <div class="form-group">
+        <label>Skill Path</label>
+        <input type="text" id="settingSkillPath" placeholder="Path to uipro skill folder">
+      </div>
+      <div class="form-group">
+        <label>Default Project Root</label>
+        <input type="text" id="settingDefaultRoot" placeholder="Optional base folder for projects">
+      </div>
+      <div class="form-group">
+        <label>Python Executable</label>
+        <input type="text" id="settingPython" placeholder="Auto-detected (leave blank for auto)">
+        <div class="form-hint" id="pythonStatus"></div>
+      </div>
+      <div class="toggle-row">
+        <label>Theme</label>
+        <div class="segmented">
+          <button class="active" data-theme="light" onclick="setTheme(this)">Light</button>
+          <button data-theme="dark" onclick="setTheme(this)">Dark</button>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="closeSettings()">Cancel</button>
+        <button class="btn-primary" onclick="saveSettings()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---- State ----
+    let outputFormat = 'ascii';
+    let rawOutput = '';
+    let config = {};
+
+    // ---- Init ----
+    async function init() {
+      try {
+        const res = await fetch('/api/config');
+        config = await res.json();
+      } catch { config = {}; }
+
+      // Apply theme
+      if (config.theme === 'dark') {
+        document.body.classList.add('dark');
+      }
+
+      // Apply default project root
+      if (config.defaultProjectRoot) {
+        document.getElementById('projectPath').value = config.defaultProjectRoot;
+      }
+
+      // Show setup or main content
+      if (!config.skillPath) {
+        document.getElementById('setupScreen').classList.add('visible');
+        document.getElementById('mainContent').classList.add('hidden');
+      } else {
+        document.getElementById('setupScreen').classList.remove('visible');
+        document.getElementById('mainContent').classList.remove('hidden');
+      }
+
+      // Detect python
+      detectPython();
+    }
+
+    async function detectPython() {
+      try {
+        const res = await fetch('/api/detect-python');
+        const data = await res.json();
+        const el = document.getElementById('pythonStatus');
+        if (data.found) {
+          el.textContent = 'Detected: ' + data.executable;
+          el.style.color = 'var(--success)';
+        } else {
+          el.textContent = 'Python not found';
+          el.style.color = 'var(--error)';
+        }
+      } catch {}
+    }
+
+    // ---- Setup ----
+    async function saveSetup() {
+      const skillPath = document.getElementById('setupSkillPath').value.trim();
+      if (!skillPath) return alert('Please enter the skill path.');
+      await fetch('/api/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ skillPath })
+      });
+      config.skillPath = skillPath;
+      document.getElementById('setupScreen').classList.remove('visible');
+      document.getElementById('mainContent').classList.remove('hidden');
+    }
+
+    // ---- Settings ----
+    function openSettings() {
+      document.getElementById('settingSkillPath').value = config.skillPath || '';
+      document.getElementById('settingDefaultRoot').value = config.defaultProjectRoot || '';
+      document.getElementById('settingPython').value = config.pythonExecutable || '';
+
+      // Set active theme button
+      const themeButtons = document.querySelectorAll('[data-theme]');
+      themeButtons.forEach(b => b.classList.toggle('active', b.dataset.theme === (config.theme || 'light')));
+
+      document.getElementById('settingsModal').classList.add('visible');
+      detectPython();
+    }
+
+    function closeSettings() {
+      document.getElementById('settingsModal').classList.remove('visible');
+    }
+
+    function closeSettingsOutside(e) {
+      if (e.target === document.getElementById('settingsModal')) closeSettings();
+    }
+
+    async function saveSettings() {
+      const updates = {
+        skillPath: document.getElementById('settingSkillPath').value.trim(),
+        defaultProjectRoot: document.getElementById('settingDefaultRoot').value.trim(),
+        pythonExecutable: document.getElementById('settingPython').value.trim() || null,
+        theme: document.querySelector('[data-theme].active')?.dataset.theme || 'light'
+      };
+      const res = await fetch('/api/config', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updates)
+      });
+      config = await res.json();
+
+      // Apply theme immediately
+      document.body.classList.toggle('dark', config.theme === 'dark');
+
+      closeSettings();
+    }
+
+    function setTheme(btn) {
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // ---- Form Controls ----
+    function setFormat(btn) {
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      outputFormat = btn.dataset.format;
+    }
+
+    function togglePersist() {
+      const checked = document.getElementById('persistToggle').checked;
+      document.getElementById('persistPath').classList.toggle('visible', checked);
+    }
+
+    // ---- Generate ----
+    async function generate() {
+      const businessName = document.getElementById('businessName').value.trim();
+      const businessType = document.getElementById('businessType').value.trim();
+      const styleKeywords = document.getElementById('styleKeywords').value.trim();
+      const persist = document.getElementById('persistToggle').checked;
+      const projectPath = document.getElementById('projectPath').value.trim();
+
+      if (!businessName) return alert('Business Name is required.');
+      if (!businessType) return alert('Business Type is required.');
+
+      const btn = document.getElementById('generateBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>Generating...';
+
+      const outputPanel = document.getElementById('outputPanel');
+      const outputBox = document.getElementById('outputBox');
+      const persistStatusEl = document.getElementById('persistStatus');
+
+      outputPanel.classList.add('visible');
+      outputBox.textContent = '';
+      persistStatusEl.textContent = '';
+      persistStatusEl.className = 'persist-status';
+      rawOutput = '';
+
+      const params = new URLSearchParams({
+        businessName,
+        businessType,
+        styleKeywords,
+        outputFormat,
+        persist: persist ? 'true' : 'false',
+        projectPath
+      });
+
+      const eventSource = new EventSource('/api/generate?' + params.toString());
+
+      eventSource.onmessage = (e) => {
+        const line = e.data;
+
+        // Handle special messages
+        if (line.startsWith('PERSIST_OK:')) {
+          persistStatusEl.textContent = '\u2713 ' + line.replace('PERSIST_OK: ', '');
+          persistStatusEl.className = 'persist-status ok';
+          return;
+        }
+        if (line.startsWith('PERSIST_FAIL:')) {
+          persistStatusEl.textContent = line.replace('PERSIST_FAIL: ', '');
+          persistStatusEl.className = 'persist-status fail';
+          return;
+        }
+        if (line.startsWith('ERROR:')) {
+          outputBox.textContent += line + '\n';
+          outputBox.style.color = 'var(--error)';
+          return;
+        }
+        if (line.startsWith('STDERR:')) {
+          outputBox.textContent += '\n' + line.replace('STDERR: ', '') + '\n';
+          return;
+        }
+
+        rawOutput += line + '\n';
+        outputBox.textContent = rawOutput;
+        outputBox.scrollTop = outputBox.scrollHeight;
+      };
+
+      eventSource.addEventListener('done', () => {
+        eventSource.close();
+        btn.disabled = false;
+        btn.textContent = 'Generate Design System';
+        outputBox.style.color = '';
+      });
+
+      eventSource.onerror = () => {
+        eventSource.close();
+        btn.disabled = false;
+        btn.textContent = 'Generate Design System';
+      };
+    }
+
+    // ---- Output Actions ----
+    function copyForClaude() {
+      const name = document.getElementById('businessName').value.trim();
+      const wrapped = `[Paste this into your Claude Code session before building]\n\n=== DESIGN SYSTEM: ${name} ===\n${rawOutput.trim()}\n===================================\n`;
+      navigator.clipboard.writeText(wrapped);
+      showCopied(event.target);
+    }
+
+    function copyRaw() {
+      navigator.clipboard.writeText(rawOutput.trim());
+      showCopied(event.target);
+    }
+
+    function showCopied(btn) {
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = orig, 1500);
+    }
+
+    function saveAsMd() {
+      const name = document.getElementById('businessName').value.trim()
+        .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+      const blob = new Blob([rawOutput], { type: 'text/markdown' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = (name || 'design-system') + '-design-system.md';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    // ---- Boot ----
+    init();
+  </script>
+</body>
+</html>
